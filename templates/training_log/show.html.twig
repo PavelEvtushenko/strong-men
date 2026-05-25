@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Спортивный дневник{% endblock %}
+
+{% block body %}
+    <h1>Спортивный дневник</h1>
+
+    <table class="table">
+        <tbody>
+
+            <tr>
+                <th>Название</th>
+                <td>{{ training_log.title }}</td>
+            </tr>
+            <tr>
+                <th>Дата</th>
+                <td>{{ training_log.date ? training_log.date|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Описание</th>
+                <td>{{ training_log.content }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_training_log_index') }}">Назад</a>
+
+    <a href="{{ path('app_training_log_edit', {'id': training_log.id}) }}" style="margin-left: 16px;">Редактировать</a>
+
+    {{ include('training_log/_delete_form.html.twig') }}
+{% endblock %}

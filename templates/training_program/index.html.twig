@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Программы тренировок{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between mb-4">
+        <h1>🏋️ Программы ({{ training_programs|length }})</h1>
+        <a href="{{ path('app_training_program_new') }}" class="btn btn-success">
+            ➕ Новая программа
+        </a>
+
+        <a href="{{ path('app_home') }}" class="btn btn-secondary" style="margin-left: 16px;">🏠 На главную</a>
+    </div>
+
+    {% if training_programs %}
+        <div class="row">
+            {% for training_program in training_programs %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow">
+                        {% if training_program.image %}
+                            <img src="{{ asset('uploads/programs/' ~ training_program.image) }}" 
+                                 class="card-img-top" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ training_program.title }}</h5>
+                            <p class="card-text">{{ training_program.description|slice(0, 100) }}...</p>
+                             <!-- 🔽 КНОПКА ИЗБРАННОГО 🔽 -->
+                {% if app.user %}
+                    {% set isFav = training_program.id in favIds %}
+                    <form action="{{ path(isFav ? 'app_training_program_unfavorite' : 'app_training_program_favorite', {'id': training_program.id}) }}" 
+                          method="post" style="display:inline">
+                        <input type="hidden" name="_token" value="{{ csrf_token((isFav ? 'unfav' : 'favorite') ~ training_program.id) }}">
+                        <button type="submit" class="btn btn-sm {{ isFav ? 'btn-danger' : 'btn-outline-primary' }}">
+                            {{ isFav ? '❌ Удалить из моих' : '➕ В мои программы' }}
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="btn btn-sm btn-outline-secondary">
+                        🔑 Войти, чтобы сохранить
+                    </a>
+                {% endif %}
+                <!-- 🔼 Конец кнопки 🔼 -->
+                            <a href="{{ path('app_training_program_show', {'id': training_program.id}) }}" 
+                               class="btn btn-primary" style="margin-left: 16px;">👁️ Подробнее</a>
+                            <a href="{{ path('app_training_program_edit', {'id': training_program.id}) }}" 
+                               class="btn btn-outline-secondary btn-sm ms-1" style="margin-left: 16px;">Редактировать</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <h3>📭 Программ пока нет</h3>
+            <a href="{{ path('app_training_program_new') }}" class="btn btn-primary">➕ Создать</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

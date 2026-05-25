@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Редактировать программу{% endblock %}
+
+{% block body %}
+    <h1>Редактировать программу</h1>
+
+    {{ include('training_program/_form.html.twig', {'button_label': 'Изменить'}) }}
+
+    
+
+    {{ include('training_program/_delete_form.html.twig') }}
+
+
+    <a href="{{ path('app_training_program_index') }}">Назад к листу программ</a>
+{% endblock %}

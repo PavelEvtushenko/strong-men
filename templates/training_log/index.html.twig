@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Мой прогресс{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>📊 Мой прогресс <small class="text-muted">({{ training_logs|length }} записей)</small></h1>
+<div>
+    <a href="{{ path('app_training_log_new') }}" class="btn btn-success btn-lg">
+        ➕ Новая запись
+    </a>
+    <a href="{{ path('app_home') }}" class="btn btn-outline-secondary btn-lg" style="margin-left: 16px;">
+        🏠 На главную
+    </a>
+</div>
+    </div>
+
+    {% if training_logs is not empty %}
+        <div class="row">
+            {% for log in training_logs %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm hover-effect">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0 text-truncate">
+                                📝 {{ log.title }}
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <span class="badge bg-info">
+                                    📅 {{ log.date|date('d.m.Y H:i') }}
+                                </span>
+                            </div>
+                            <p class="card-text text-muted">
+                                {{ log.content|nl2br|slice(0, 200) }}
+                                {% if log.content|length > 200 %}...{% endif %}
+                            </p>
+                        </div>
+                        <div class="card-footer bg-white border-top-0">
+                            <div class="btn-group w-100" role="group">
+                                <a href="{{ path('app_training_log_show', {'id': log.id}) }}" 
+                                   class="btn btn-sm btn-outline-primary">
+                                    👁️ Подробнее
+                                </a>
+                                <a href="{{ path('app_training_log_edit', {'id': log.id}) }}" 
+                                   class="btn btn-sm btn-outline-secondary"
+                                   style="margin-left: 16px;">
+                                    ✏️ Редактировать
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <svg width="100" height="100" class="text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" 
+                          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+            </div>
+            <h3 class="text-muted">📭 Записей пока нет</h3>
+            <p class="text-muted mb-4">Начни вести дневник тренировок прямо сейчас!</p>
+            <a href="{{ path('app_training_log_new') }}" class="btn btn-primary btn-lg">
+                ➕ Создать первую запись
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+.hover-effect {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hover-effect:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+.card-title {
+    font-size: 1rem;
+}
+
+.card-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-height: 120px;
+    overflow-y: auto;
+}
+</style>
+{% endblock %}

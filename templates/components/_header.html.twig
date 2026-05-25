@@ -1,0 +1,19 @@
+<div class="main-header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <h2>💪 Strong Men</h2>
+            </div>
+            
+            <div class="user-section">
+                {% if app.user %}
+                    <span class="user-info">👤 {{ app.user.userIdentifier }}</span>
+                    <a href="{{ path('app_logout') }}" class="btn-logout" style="margin-left: 16px;">🚪 Выход</a>
+                {% else %}
+                    <a href="{{ path('app_register') }}" class="btn-auth">📝 Регистрация</a>
+                    <a href="{{ path('app_login') }}" class="btn-auth" style="margin-left: 16px;">🔑 Войти</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

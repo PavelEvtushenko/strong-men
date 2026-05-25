@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}программа тренировок{% endblock %}
+
+{% block body %}
+    <h1>Программа тренировок</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Название</th>
+                <td>{{ training_program.title }}</td>
+            </tr>
+            <tr>
+                <th>Описание</th>
+                <td>{{ training_program.description }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_training_program_index') }}">К листу программ</a>
+
+    <a href="{{ path('app_training_program_edit', {'id': training_program.id}) }}" style="margin-left: 16px;">Редактировать</a>
+    <br></br>
+{% endblock %}

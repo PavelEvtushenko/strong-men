@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Редактировать профиль{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1>Редактировать профиль</h1>
+    
+    {% if profile %}
+        <div class="profile-preview">
+            <h3>👤 Текущий профиль:</h3>
+            <p><strong>Имя:</strong> {{ profile.firstName }} {{ profile.lastName }}</p>
+            {% if profile.about %}
+                <p><strong>О себе:</strong> {{ profile.about|nl2br }}</p>
+            {% endif %}
+        </div>
+    {% endif %}
+    
+    {{ form_start(form, {'attr': {'class': 'profile-form'}}) }}
+        <div class="row">
+            <div class="col-md-6">{{ form_row(form.firstName, {
+            label: 'Имя'
+        }) }}</div>
+            <div class="col-md-6">{{ form_row(form.lastName, {
+            label: 'Фамилия'
+        }) }}</div>
+        </div>
+        <div class="mb-3">{{ form_row(form.about, {'attr': {'rows': 4}, 'label': 'О себе'}) }}</div>
+        <button type="submit" class="btn btn-primary btn-lg">💾 Сохранить профиль</button>
+        <a href="{{ path('app_home') }}" class="btn btn-secondary" style="margin-left: 16px;">🏠 На главную</a>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

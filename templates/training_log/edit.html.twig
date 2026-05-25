@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Изменить карточку{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <h1>Изменить карточку</h1>
+
+    <!-- 🔽 Кнопки в ряд 🔽 -->
+    <div class="d-flex gap-2 align-items-center mb-3">
+        {{ include('training_log/_form.html.twig', {'button_label': 'Изменить'}) }}
+        {{ include('training_log/_delete_form.html.twig') }}
+    </div>
+
+    <a href="{{ path('app_training_log_index') }}" class="btn btn-outline-secondary">
+        Назад
+    </a>
+</div>
+{% endblock %}
